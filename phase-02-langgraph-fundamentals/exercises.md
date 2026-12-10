@@ -40,6 +40,31 @@ counts as "visited". Count **how many** attempts were made, not **which** questi
 See `05_attempts_counter.py`.
 </details>
 
+**Q5. State is `{"question": "refund time?", "docs": [d1, d2], "attempts": 1}`. A node returns `{"docs": [d3]}`. Do you get `[d3]` or `[d1, d2, d3]`?**
+
+<details><summary>Answer (this one trips most people up)</summary>
+
+`[d3]`. The default merge **overwrites**. Untouched fields (`question`, `attempts`) stay as they are.
+CRAG's `grade` depends on this: `{"docs": kept}` only filters because it replaces the old list.
+</details>
+
+**Q6. Someone gives `docs` an append reducer: `Annotated[list[str], operator.add]`. Retrieval returns `[bad1, bad2]` and `grade` keeps nothing. What happens?**
+
+<details><summary>Answer</summary>
+
+`[bad1, bad2] + [] = [bad1, bad2]`. The grader's decision is lost. The router only checks
+`if state["docs"]` (is it non-empty?), so it goes to **generate** and answers confidently from irrelevant docs.
+It doesn't crash; it just gives a wrong answer, which makes it worse than the infinite loop. Run `07_reducers_pitfall.py`.
+</details>
+
+**Q7. A chatbot state has `messages` and `current_intent`. Which needs a reducer?**
+
+<details><summary>Answer</summary>
+
+- `messages` → reducer (`add_messages`): every turn adds to the conversation and history must survive.
+- `current_intent` → overwrite: only the latest intent matters; appending gives `["book_ride", "refund", ...]` with no clear "current".
+</details>
+
 ## New concept checks
 
 1. A node returns `{"attempts": 2}`, but the state also has `question` and `docs`. What happens to those two fields?

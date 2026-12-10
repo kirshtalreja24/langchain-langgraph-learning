@@ -15,3 +15,5 @@ Tick a box when you've run the scripts AND answered the exercises in your own wo
 - Old-API warning: `LLMChain`, `AgentExecutor`, `create_react_agent` are legacy. Use `create_agent` and `StateGraph`.
 - Loops need two safeguards: **change something** before retrying, and **cap the attempts**.
 - Use `>=` for limits, never `==`.
+- Default merge = **overwrite**. Reducers (`Annotated[list, operator.add]`, `add_messages`) = **append**. Logs append; decisions overwrite.
+- State = the data travelling through the graph, and it only lasts **one run** (until Phase 3's checkpointers).

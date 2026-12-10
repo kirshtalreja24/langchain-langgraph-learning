@@ -46,6 +46,19 @@ START → retrieve → grade ──docs OK──→ generate → END
 
 **Lesson:** every loop needs two safeguards: **change something** before retrying, and **cap the attempts**.
 
+### How state merges: reducers
+
+A node returns only the fields it changed. LangGraph merges them into the state:
+
+| Field | Merge rule | Use for |
+|------|-----------|---------|
+| `docs: list[str]` | **overwrite** (default) | values that get replaced: filtered docs, counters, current intent |
+| `steps: Annotated[list[str], operator.add]` | **append** (old + new) | logs that grow: chat messages, step history |
+
+Choosing the wrong reducer doesn't crash. It quietly breaks logic: with an append reducer on
+`docs`, CRAG's grader can never remove a bad doc, and the bot answers from irrelevant context.
+See `07_reducers_pitfall.py`.
+
 ## Run order
 
 Scripts `01`–`05` need **no API key**. They use plain Python stand-ins for the LLM so you can
@@ -58,6 +71,7 @@ python phase-02-langgraph-fundamentals/03_loop_bug.py              # the infinit
 python phase-02-langgraph-fundamentals/04_rewrite_query.py         # fix 1, and why it's not enough
 python phase-02-langgraph-fundamentals/05_attempts_counter.py      # fix 2: your solution
 python phase-02-langgraph-fundamentals/06_corrective_rag_llm.py    # the real thing, with an LLM + embeddings
+python phase-02-langgraph-fundamentals/07_reducers_pitfall.py      # overwrite vs append, and the silent bug
 ```
 
 Then answer [`exercises.md`](exercises.md).
