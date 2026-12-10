@@ -15,8 +15,8 @@ with the concepts, and an `exercises.md` with questions to answer *before* you l
 | Phase | Topic | Status |
 |------:|-------|--------|
 | 1 | [LangChain basics](phase-01-langchain-basics/) — models, messages, tools, structured output, `create_agent` | ✅ written |
-| 2 | [LangGraph fundamentals](phase-02-langgraph-fundamentals/) — state, nodes, edges, loops → Corrective RAG | ✅ written |
-| 3 | [Persistence & memory](phase-03-persistence-memory/) — checkpointers, threads, reducers, long-term store | 🔜 next |
+| 2 | [LangGraph fundamentals](phase-02-langgraph-fundamentals/) — state, nodes, edges, loops, reducers → Corrective RAG | ✅ written |
+| 3 | [Persistence & memory](phase-03-persistence-memory/) — checkpointers, threads, reducers, long-term store | 🟡 in progress |
 | 4 | [Human-in-the-loop](phase-04-human-in-the-loop/) — interrupts, approvals, editing state | 🔜 |
 | 5 | [Multi-agent systems](phase-05-multi-agent/) — supervisor, handoffs, subgraphs | 🔜 |
 | 6 | [Observability & evals](phase-06-langsmith-evals/) — LangSmith tracing, datasets, LLM-as-judge | 🔜 |

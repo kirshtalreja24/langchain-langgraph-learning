@@ -1,4 +1,4 @@
-# Phase 3 — Persistence & Memory 🔜 (next session)
+# Phase 3 — Persistence & Memory (in progress)
 
 ## The problem
 
@@ -17,14 +17,16 @@ Every graph so far forgets everything once `invoke()` returns. Ask the CRAG bot 
 
 ## Planned scripts
 
-- `01_reducers.py` — overwrite vs append, and why chat history needs `add_messages`
-- `02_checkpointer_threads.py` — the same graph remembering across `invoke` calls, and two threads staying separate
-- `03_chatbot_with_memory.py` — a small multi-turn chatbot in LangGraph
-- `04_long_term_store.py` — remembering user facts across conversations
-- `05_time_travel.py` — inspecting and rewinding state history
-- `06_crag_with_memory.py` — upgrade Phase 2's CRAG to handle follow-up questions
+- ✅ `01_checkpointer_threads.py` — checkpointer + thread_id + `add_messages`, and what breaks when each is missing *(no API key)*
+  *(Reducers basics live in `phase-02/07_reducers_pitfall.py`.)*
+- `02_chatbot_with_memory.py` — a small multi-turn chatbot in LangGraph
+- `03_long_term_store.py` — remembering user facts across conversations
+- `04_time_travel.py` — inspecting and rewinding state history
+- `05_crag_with_memory.py` — upgrade Phase 2's CRAG to handle follow-up questions
 
-## Starter questions (think before the session)
+## Starter questions
+
+Q1 and Q2 are answered in [`exercises.md`](exercises.md).
 
 1. In Phase 2, a node returned `{"docs": kept}` and the old `docs` were **replaced**. For a chat history, why would replacing be wrong?
 2. If two users talk to the same compiled graph at the same time, how should the graph keep their conversations apart?
