@@ -1,0 +1,9 @@
+langchain>=1.0
+langgraph>=1.0
+langchain-text-splitters>=1.0
+python-dotenv>=1.0
+
+# Model providers: keep the one you use, the others are optional
+langchain-google-genai>=4.0
+# langchain-openai>=1.0
+# langchain-anthropic>=1.0
