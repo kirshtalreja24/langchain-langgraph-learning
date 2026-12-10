@@ -19,8 +19,8 @@ Every graph so far forgets everything once `invoke()` returns. Ask the CRAG bot 
 
 - ✅ `01_checkpointer_threads.py` — checkpointer + thread_id + `add_messages`, and what breaks when each is missing *(no API key)*
   *(Reducers basics live in `phase-02/07_reducers_pitfall.py`.)*
-- `02_chatbot_with_memory.py` — a small multi-turn chatbot in LangGraph
-- `03_long_term_store.py` — remembering user facts across conversations
+- `03_chatbot_with_memory.py` — a small multi-turn chatbot in LangGraph
+- ✅ `02_long_term_store.py` — remembering user facts across conversations with the Store *(no API key)*
 - `04_time_travel.py` — inspecting and rewinding state history
 - `05_crag_with_memory.py` — upgrade Phase 2's CRAG to handle follow-up questions
 

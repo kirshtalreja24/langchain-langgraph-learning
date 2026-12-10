@@ -41,6 +41,31 @@ The history is gone, so the model says it doesn't know. The checkpointer saved e
 `["Hi, I'm Kirsh", "Hello Kirsh!", "What's my name?"]`. The model answers "Kirsh".
 </details>
 
+**Q6. Monday in thread `kirsh-1`: "Always reply in Roman Urdu." Tuesday in a new thread `kirsh-2`. Does the bot remember?**
+
+<details><summary>Answer (yours: "fresh chat, because the thread ID is different")</summary>
+
+Right. The checkpointer loads empty state for `kirsh-2`. Thread memory is **short-term**: one conversation.
+For facts that follow a user everywhere, use the **Store** (long-term memory). See `02_long_term_store.py`.
+</details>
+
+**Q7. Why is the Store keyed by `user_id` and not `thread_id`?**
+
+<details><summary>Answer (yours: "thread_id changes every chat, user_id stays the same")</summary>
+
+Right. Keyed by thread, Tuesday would look under `("users", "kirsh-2")`, find nothing, and reply in English.
+**Rule:** key a memory by whatever should *share* it: thread → one chat, user → one person, team → a whole team.
+</details>
+
+## Short-term vs long-term
+
+| | Checkpointer | Store |
+|---|---|---|
+| Keyed by | `thread_id` (config) | a namespace you choose, e.g. `("users", user_id)` (from `context`) |
+| Holds | the whole graph state | specific facts you choose to save |
+| Saved | automatically, every step | only when a node calls `runtime.store.put()` |
+| Lifetime | one conversation | across all conversations |
+
 ## The three pieces of conversation memory
 
 | Piece | Job | If it's missing |
@@ -56,4 +81,6 @@ The history is gone, so the model says it doesn't know. The checkpointer saved e
 - [ ] In `01`, call Kirsh's thread a third time with "What did I say first?" How would you make the fake model answer it?
 - [ ] Use `graph.get_state(config)` after several turns and print every saved message.
 - [ ] Try `graph.get_state_history(config)`. How many checkpoints exist after 2 turns? Why that many?
+- [ ] In `02`, change the namespace to use the thread instead of the user (pass thread_id into `Context`). Confirm Tuesday forgets.
+- [ ] In `02`, add a second remembered fact (e.g. "my home is DHA Phase 6") and use it in a later thread.
 - [ ] Replace `InMemorySaver` with `SqliteSaver` (`pip install langgraph-checkpoint-sqlite`), restart Python, and check the memory survived.
