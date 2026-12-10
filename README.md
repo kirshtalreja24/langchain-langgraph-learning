@@ -51,7 +51,7 @@ That's LangChain's "swap providers with one string" idea in action.
 python phase-01-langchain-basics/01_chat_models.py
 ```
 
-Some Phase 2 scripts (`01`–`03`) need **no API key at all** — they use plain Python
+Phase 2 scripts `01`–`05` and `07`, and Phase 3 `01`, need **no API key at all** — they use plain Python
 functions so you can see LangGraph's mechanics without paying for tokens.
 
 ---
